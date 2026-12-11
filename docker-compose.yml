@@ -1,0 +1,16 @@
+services:
+  postgres_estudos:
+    image: postgres:17-alpine
+    container_name: estudos
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: teste
+      POSTGRES_PASSWORD: teste
+      POSTGRES_DB: banco_estudoss
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+
+volumes:
+  dados_postgres:
